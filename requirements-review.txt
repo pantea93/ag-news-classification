@@ -1,0 +1,8 @@
+# Lightweight results review; no GPU, model downloads or raw dataset required.
+numpy>=1.26,<3
+pandas>=2.2,<3
+matplotlib>=3.8,<4
+ipython>=8,<10
+jupyterlab>=4,<5
+nbformat>=5.10,<6
+nbclient>=0.10,<1

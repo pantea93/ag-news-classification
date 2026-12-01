@@ -1,0 +1,24 @@
+{
+  "review_code_cells_executed_in_order": 11,
+  "execution_method": "IPython InteractiveShell with captured display outputs and Agg figures; no Jupyter kernel",
+  "review_training_enabled": false,
+  "review_test_inference_enabled": false,
+  "python_files_syntax_checked": [
+    "src/__init__.py",
+    "src/experiments.py",
+    "src/reporting.py",
+    "src/data.py",
+    "tests/test_data_and_results.py"
+  ],
+  "cpu_tests": {
+    "passed": 6,
+    "failed": 0,
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "readme_local_links_resolve": true,
+  "credential_pattern_scan": "No matching credential patterns found; this is not an exhaustive security audit.",
+  "gpu_training_executed": false,
+  "checkpoint_resume_executed": false,
+  "reason": "PyTorch, Transformers, raw dataset and trained weights unavailable in preparation environment.",
+  "historical_metrics_source": "Saved outputs of the uploaded research notebook"
+}

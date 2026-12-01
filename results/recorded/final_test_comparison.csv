@@ -1,0 +1,3 @@
+experiment_id,test_articles,test_accuracy,test_macro_f1,nonoverlapping_articles,nonoverlapping_accuracy,nonoverlapping_macro_f1
+RNN-004,7600,0.9127631578947368,0.9126574982159242,7590,0.912648,0.912544
+TRANS-002,7600,0.9432894736842106,0.9433623147379979,7590,0.943215,0.943286

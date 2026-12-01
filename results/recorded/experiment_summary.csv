@@ -1,0 +1,8 @@
+experiment_id,architecture,training_articles,best_epoch,best_val_accuracy_percent,best_val_macro_f1,summed_epoch_minutes
+RNN-001,LSTM,10000,8,83.2583,0.8336,0.4543
+RNN-002,LSTM,108000,6,91.7333,0.9171,3.0986
+RNN-003,Bidirectional LSTM,108000,3,91.85,0.9185,2.8834
+RNN-004,Bidirectional LSTM,108000,4,92.15,0.9215,3.3721
+TRANS-001,DistilBERT,10000,3,92.0167,0.9201,2.1957
+TRANS-002,DistilBERT,108000,3,94.975,0.9498,17.1017
+TRANS-003,DistilBERT,108000,3,94.7917,0.9479,16.7408

@@ -1,0 +1,507 @@
+{
+  "original_filename": "AT4_AGNews (1).ipynb",
+  "original_file_sha256": "779defd1341d0695b5f4b23c1812bf41022c00df0272582fae0a7ed6fa3565a3",
+  "description": "Saved outputs from the uploaded notebook, not a fresh execution.",
+  "cells": [
+    {
+      "original_cell_index": 1,
+      "source_sha256": "4ae48ae84607f00aa9b1d94e679a8daffe4c1d85877664c484d7ace0cdf90e60",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Mounted at /content/drive\nProject folder: <original-project-directory>\n\nProject folders:\n  data: <original-project-directory>/data\n  metadata: <original-project-directory>/metadata\n  checkpoints: <original-project-directory>/checkpoints\n  results: <original-project-directory>/results\n  figures: <original-project-directory>/figures\n  logs: <original-project-directory>/logs\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 2,
+      "source_sha256": "789e02de12d1057ec62833f54ca2eb007ab350051130df3b43f9db1096a8d4fa",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "{\n  \"recorded_at_utc\": \"2026-11-16T11:32:04.846626+00:00\",\n  \"python\": \"3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]\",\n  \"platform\": \"Linux-6.6.159+-x86_64-with-glibc2.39\",\n  \"numpy\": \"2.4.6\",\n  \"pytorch\": \"2.14.1+cu130\",\n  \"cuda_version\": \"13.0\",\n  \"device\": \"cuda\",\n  \"gpu\": \"Tesla T4\",\n  \"seed\": 42\n}\n\nGPU is ready.\n\nEnvironment record saved: <original-project-directory>/metadata/setup_environment.json\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 3,
+      "source_sha256": "b9bf7ac5da73fc990de8dca7d45cd66be88c8e0db2f948f6f5117b7920cc760e",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "archive (4).zip — 11.40 MB\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 4,
+      "source_sha256": "b50b635042fe7ae87942df314dd896873f5268d5d61e0e24fc0365864b137568",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Extracted files:\n  test.csv — 1.75 MB\n  train.csv — 27.72 MB\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 5,
+      "source_sha256": "d7a12d8b4c22c5eb34f079aee4f6cdc1821a7e8cb613a637747dc1401c8685f8",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Training file: /content/ag_news_data/train.csv\nReserved test file: /content/ag_news_data/test.csv\n\nTraining shape: (120000, 3)\nColumns: ['Class Index', 'Title', 'Description']\n\nColumn types:\nClass Index     int64\nTitle          object\nDescription    object\ndtype: object\n\nMissing values:\nClass Index    0\nTitle          0\nDescription    0\ndtype: int64\n\nFirst three training examples:\n"
+        },
+        {
+          "type": "text/plain",
+          "text": "   Class Index                                              Title  \\\n0            3  Wall St. Bears Claw Back Into the Black (Reuters)   \n1            3  Carlyle Looks Toward Commercial Aerospace (Reu...   \n2            3    Oil and Economy Cloud Stocks' Outlook (Reuters)   \n\n                                         Description  \n0  Reuters - Short-sellers, Wall Street's dwindli...  \n1  Reuters - Private investment firm Carlyle Grou...  \n2  Reuters - Soaring crude prices plus worries\\ab...  "
+        },
+        {
+          "type": "stream",
+          "text": "\nTraining class counts:\nClass Index\n1    30000\n2    30000\n3    30000\n4    30000\nName: count, dtype: int64\n\nPandas version: 2.2.3\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 6,
+      "source_sha256": "2bb4eda7b98275ff02c08e265bf3d5337585ca3dc30e3b107504c79abdef11b4",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Total articles: 120000\nUnique text groups: 119849\nRepeated rows beyond the first: 151\nGroups with conflicting labels: 22\n\nLabel mapping:\n  0: World\n  1: Sports\n  2: Business\n  3: Sci/Tech\n\nExample combined text:\nWall St. Bears Claw Back Into the Black (Reuters) Reuters - Short-sellers, Wall Street's dwindling\\band of ultra-cynics, are seeing green again.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 7,
+      "source_sha256": "f7878a99e0a784f87d2d5410853a653934bf10145f3e603a9aaea4f5e21949c8",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Created and saved the split.\n\nTraining articles: 108000\nValidation articles: 12000\nShared text groups: 0\n"
+        },
+        {
+          "type": "text/plain",
+          "text": "          Training  Validation\nlabel                         \nWorld        27028        2972\nSports       26990        3010\nBusiness     27010        2990\nSci/Tech     26972        3028"
+        },
+        {
+          "type": "stream",
+          "text": "\nSplit saved: <original-project-directory>/metadata/ag_news_split_v1.csv\nOfficial test set has not been loaded.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 8,
+      "source_sha256": "7448efdda7d962bd2e29959966ec8cf66b57519d47257247500b71507a2b4e7b",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Example text:\nWall St. Bears Claw Back Into the Black (Reuters) Reuters - Short-sellers, Wall Street's dwindling\\band of ultra-cynics, are seeing green again.\n\nFirst 60 tokens:\n['wall', 'st', '.', 'bears', 'claw', 'back', 'into', 'the', 'black', '(', 'reuters', ')', 'reuters', '-', 'short', '-', 'sellers', ',', 'wall', 'street', \"'\", 's', 'dwindling', '\\\\', 'band', 'of', 'ultra', '-', 'cynics', ',', 'are', 'seeing', 'green', 'again', '.']\n\nToken count: 35\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 9,
+      "source_sha256": "a4de5cec780f7e758fd644d9f800e8326691913aa537912f95393ef939be6c5a",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Vocabulary saved.\n\nUnique tokens observed: 62524\nFinal vocabulary size: 30000\nMost frequent training tokens: [('.', 203473), ('the', 184806), (',', 149178), ('-', 125311), ('to', 108662), ('a', 101876), ('of', 88774), ('in', 86802), (';', 78502), ('and', 62737), ('s', 55719), ('on', 51859), ('for', 45628), ('#', 42424), ('39', 39884)]\n\nTraining sequence lengths:\n  50th percentile: 45 tokens\n  90th percentile: 63 tokens\n  95th percentile: 74 tokens\n  99th percentile: 108 tokens\n  100th percentile: 314 tokens\n\nVocabulary file: <original-project-directory>/metadata/rnn_vocab_v1.json\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 10,
+      "source_sha256": "89aa389f0f13aa216375bb10603c3c084630d66d055b010b6f56398669e34587",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "RNN-001 training articles: 10000\nValidation articles: 12000\n\nTraining subset class counts:\nlabel\n0    2503\n1    2499\n2    2501\n3    2497\nName: count, dtype: int64\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 11,
+      "source_sha256": "8f39b0d9a64f7da901f779f6bf0c45042257638856d56f652d94a888d6f2a2ea",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Training batches: 157\nValidation batches: 188\n\nInput shape: (64, 128)\nLengths shape: (64,)\nLabels shape: (64,)\nShortest sequence in sample batch: 16\nLongest sequence in sample batch: 128\n\nBatch checks passed.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 12,
+      "source_sha256": "0720e75f494bf734de1d69321559ccbdc84a6e60e4b16e586cffbdc96a88f703",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "LSTMClassifier(\n  (embedding): Embedding(30000, 128, padding_idx=0)\n  (lstm): LSTM(128, 128, batch_first=True)\n  (dropout): Dropout(p=0.3, inplace=False)\n  (classifier): Linear(in_features=128, out_features=4, bias=True)\n)\n\nDevice: cuda\nTrainable parameters: 3,972,612\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 13,
+      "source_sha256": "494f529245a48c316036d1fededff1eca47b7e0f411c7be6f14767081553e05d",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Output shape: (64, 4)\nForward-pass checks passed.\n\nUntrained validation results:\nLoss:     1.3882\nAccuracy: 25.31%\nMacro F1: 0.2364\nElapsed:  1.4 seconds\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 14,
+      "source_sha256": "914ff1dd274694cba68572352a4ecc92567810fa43ed9e613ae450ab6bcb6b9d",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Experiment: RNN-004\nMaximum epochs: 10\nLearning rate: 0.001\nCheckpoint folder: <original-project-directory>/checkpoints/RNN-004\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 15,
+      "source_sha256": "00cd8d3284229b54224a0f34c7f4215804da064ced5950154e204d8d4b6a0c27",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Starting a new training run.\nEpoch 01/10 | Train loss: 0.4861 | Train acc: 82.15% | Val loss: 0.3066 | Val acc: 89.54% | F1: 0.8948 | Time: 27.9s | Best saved\nEpoch 02/10 | Train loss: 0.2502 | Train acc: 91.59% | Val loss: 0.2548 | Val acc: 91.18% | F1: 0.9116 | Time: 29.6s | Best saved\nEpoch 03/10 | Train loss: 0.1848 | Train acc: 93.80% | Val loss: 0.2436 | Val acc: 91.57% | F1: 0.9156 | Time: 29.2s | Best saved\nEpoch 04/10 | Train loss: 0.1391 | Train acc: 95.27% | Val loss: 0.2361 | Val acc: 92.15% | F1: 0.9215 | Time: 29.7s | Best saved\nEpoch 05/10 | Train loss: 0.1045 | Train acc: 96.41% | Val loss: 0.2772 | Val acc: 91.76% | F1: 0.9174 | Time: 28.8s\nEpoch 06/10 | Train loss: 0.0753 | Train acc: 97.40% | Val loss: 0.3036 | Val acc: 91.73% | F1: 0.9174 | Time: 28.9s\nEpoch 07/10 | Train loss: 0.0569 | Train acc: 98.08% | Val loss: 0.3339 | Val acc: 91.86% | F1: 0.9186 | Time: 28.3s\n\nEarly stopping after epoch 7.\n\nBest epoch: 4\nBest validation accuracy: 92.15%\nBest checkpoint: <original-project-directory>/checkpoints/RNN-004/best.pt\nTraining history: <original-project-directory>/results/RNN-004_history.csv\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 16,
+      "source_sha256": "c99a0640faa81afb49f9c820cc0eecf41c8e5dc44b5860d0536b409993f475a3",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Experiment: RNN-002\nTraining articles: 108000\nTraining batches: 1688\nValidation articles: 12000\nFresh model initialised.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 17,
+      "source_sha256": "6006fe6fa66a76791cbc2dc25ab74456de85389ed9287db2a88f91cf2c135da1",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Experiment: RNN-002\nCheckpoint epoch: 6\n\nValidation classification report:\n\n              precision    recall  f1-score   support\n\n       World     0.9219    0.9179    0.9199      2972\n      Sports     0.9531    0.9794    0.9661      3010\n    Business     0.8926    0.8786    0.8856      2990\n    Sci/Tech     0.9002    0.8933    0.8967      3028\n\n    accuracy                         0.9173     12000\n   macro avg     0.9170    0.9173    0.9171     12000\nweighted avg     0.9170    0.9173    0.9171     12000\n\n"
+        },
+        {
+          "type": "text/plain",
+          "text": "                 Predicted World  Predicted Sports  Predicted Business  \\\nActual World                2728                71                  99   \nActual Sports                 26              2948                  22   \nActual Business              107                44                2627   \nActual Sci/Tech               98                30                 195   \n\n                 Predicted Sci/Tech  \nActual World                     74  \nActual Sports                    14  \nActual Business                 212  \nActual Sci/Tech                2705  "
+        },
+        {
+          "type": "stream",
+          "text": "\nValidation report and confusion matrix saved.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 18,
+      "source_sha256": "806de151534c24adb9780f755645241c58251115eb5f9239b84ef94a7ba35e71",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Experiment: RNN-003\nBiLSTMClassifier(\n  (embedding): Embedding(30000, 128, padding_idx=0)\n  (lstm): LSTM(128, 128, batch_first=True, bidirectional=True)\n  (dropout): Dropout(p=0.3, inplace=False)\n  (classifier): Linear(in_features=256, out_features=4, bias=True)\n)\n\nTrainable parameters: 4,105,220\nTraining articles: 108000\nValidation articles: 12000\nForward-pass checks passed.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 19,
+      "source_sha256": "b8aaa408f761c72b278edb149506000d1170e05939daf47d2db966b0a7365cf7",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Experiment: RNN-004\nDropout: 0.5\nFresh model initialised.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 23,
+      "source_sha256": "7a2998b82675595022f6b2844692c9318d5cb80467ecaa29e15c01464c55e953",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\nWARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"
+        },
+        {
+          "type": "text/plain",
+          "text": "config.json:   0%|          | 0.00/483 [00:00<?, ?B/s]"
+        },
+        {
+          "type": "text/plain",
+          "text": "tokenizer_config.json:   0%|          | 0.00/48.0 [00:00<?, ?B/s]"
+        },
+        {
+          "type": "text/plain",
+          "text": "vocab.txt:   0%|          | 0.00/232k [00:00<?, ?B/s]"
+        },
+        {
+          "type": "text/plain",
+          "text": "tokenizer.json:   0%|          | 0.00/466k [00:00<?, ?B/s]"
+        },
+        {
+          "type": "stream",
+          "text": "Transformers version: 5.22.1\nPretrained model: distilbert/distilbert-base-uncased\nTokenizer vocabulary size: 30522\nModel maximum length: 512\n\nExample text:\nWall St. Bears Claw Back Into the Black (Reuters) Reuters - Short-sellers, Wall Street's dwindling\\band of ultra-cynics, are seeing green again.\n\nTokens:\n['[CLS]', 'wall', 'st', '.', 'bears', 'claw', 'back', 'into', 'the', 'black', '(', 'reuters', ')', 'reuters', '-', 'short', '-', 'sellers', ',', 'wall', 'street', \"'\", 's', 'd', '##wind', '##ling', '\\\\', 'band', 'of', 'ultra', '-', 'cy', '##nic', '##s', ',', 'are', 'seeing', 'green', 'again', '.', '[SEP]']\n\nEncoded length: 41\nTokenizer saved: <original-project-directory>/metadata/distilbert_base_uncased_tokenizer\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 24,
+      "source_sha256": "719caba8a3330ebc02fb74ac9f2374354c457b542f2c88881f7f9d913a13689e",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "DistilBERT training lengths, including special tokens:\n\n50th percentile: 51 tokens\n90th percentile: 70 tokens\n95th percentile: 82 tokens\n99th percentile: 124 tokens\n100th percentile: 379 tokens\n\nArticles exceeding candidate maximum lengths:\n  128 tokens: 0.76%\n  192 tokens: 0.16%\n  256 tokens: 0.05%\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 25,
+      "source_sha256": "6c676359e6de0aeececd8ff67c2cba139c9599ad688c7feab9f8cc7217458398",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Training articles: 10000\nValidation articles: 12000\nTraining batches: 313\nValidation batches: 375\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 26,
+      "source_sha256": "d668c2dedca9f663cd9f303829e19fc8096d25df20a22d38985fc616bc558503",
+      "outputs": [
+        {
+          "type": "text/plain",
+          "text": "model.safetensors: reconstructing file:   0%|          |  0.00B /  268MB            "
+        },
+        {
+          "type": "text/plain",
+          "text": "model.safetensors: downloading bytes:           |  0.00B            "
+        },
+        {
+          "type": "text/plain",
+          "text": "Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]"
+        },
+        {
+          "type": "stream",
+          "text": "[transformers] \u001b[1mDistilBertForSequenceClassification LOAD REPORT\u001b[0m from: distilbert/distilbert-base-uncased\nKey                     | Status     | \n------------------------+------------+-\nvocab_transform.weight  | UNEXPECTED | \nvocab_layer_norm.bias   | UNEXPECTED | \nvocab_transform.bias    | UNEXPECTED | \nvocab_layer_norm.weight | UNEXPECTED | \nvocab_projector.bias    | UNEXPECTED | \nclassifier.bias         | MISSING    | \npre_classifier.bias     | MISSING    | \npre_classifier.weight   | MISSING    | \nclassifier.weight       | MISSING    | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"
+        },
+        {
+          "type": "stream",
+          "text": "Batch shapes:\n  input_ids: (32, 128)\n  token_type_ids: (32, 128)\n  attention_mask: (32, 128)\n  labels: (32,)\n\nOutput shape: (32, 4)\nInitial sample loss: 1.335\nTrainable parameters: 66,956,548\n\nTransformer forward-pass checks passed.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 27,
+      "source_sha256": "2330d54cb4d2166dd0519a31f59b41c411701e992d01cea69434de346d291ecf",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Experiment: TRANS-003\nEpochs: 3\nInitial learning rate: 2e-05\nMixed precision: True\nCheckpoint folder: <original-project-directory>/checkpoints/TRANS-003\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 28,
+      "source_sha256": "86c5165683b846cfbef4a5cb0a3297977513641e10f0f57095ef4c1620a79b69",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Starting a new Transformer training run.\nEpoch 1 | Batch 100/3375\nEpoch 1 | Batch 200/3375\nEpoch 1 | Batch 300/3375\nEpoch 1 | Batch 400/3375\nEpoch 1 | Batch 500/3375\nEpoch 1 | Batch 600/3375\nEpoch 1 | Batch 700/3375\nEpoch 1 | Batch 800/3375\nEpoch 1 | Batch 900/3375\nEpoch 1 | Batch 1000/3375\nEpoch 1 | Batch 1100/3375\nEpoch 1 | Batch 1200/3375\nEpoch 1 | Batch 1300/3375\nEpoch 1 | Batch 1400/3375\nEpoch 1 | Batch 1500/3375\nEpoch 1 | Batch 1600/3375\nEpoch 1 | Batch 1700/3375\nEpoch 1 | Batch 1800/3375\nEpoch 1 | Batch 1900/3375\nEpoch 1 | Batch 2000/3375\nEpoch 1 | Batch 2100/3375\nEpoch 1 | Batch 2200/3375\nEpoch 1 | Batch 2300/3375\nEpoch 1 | Batch 2400/3375\nEpoch 1 | Batch 2500/3375\nEpoch 1 | Batch 2600/3375\nEpoch 1 | Batch 2700/3375\nEpoch 1 | Batch 2800/3375\nEpoch 1 | Batch 2900/3375\nEpoch 1 | Batch 3000/3375\nEpoch 1 | Batch 3100/3375\nEpoch 1 | Batch 3200/3375\nEpoch 1 | Batch 3300/3375\nEpoch 01/3 | Train loss: 0.3022 | Train acc: 89.95% | Val loss: 0.1705 | Val acc: 94.37% | F1: 0.9436 | Time: 331.2s | Best saved\nEpoch 2 | Batch 100/3375\nEpoch 2 | Batch 200/3375\nEpoch 2 | Batch 300/3375\nEpoch 2 | Batch 400/3375\nEpoch 2 | Batch 500/3375\nEpoch 2 | Batch 600/3375\nEpoch 2 | Batch 700/3375\nEpoch 2 | Batch 800/3375\nEpoch 2 | Batch 900/3375\nEpoch 2 | Batch 1000/3375\nEpoch 2 | Batch 1100/3375\nEpoch 2 | Batch 1200/3375\nEpoch 2 | Batch 1300/3375\nEpoch 2 | Batch 1400/3375\nEpoch 2 | Batch 1500/3375\nEpoch 2 | Batch 1600/3375\nEpoch 2 | Batch 1700/3375\nEpoch 2 | Batch 1800/3375\nEpoch 2 | Batch 1900/3375\nEpoch 2 | Batch 2000/3375\nEpoch 2 | Batch 2100/3375\nEpoch 2 | Batch 2200/3375\nEpoch 2 | Batch 2300/3375\nEpoch 2 | Batch 2400/3375\nEpoch 2 | Batch 2500/3375\nEpoch 2 | Batch 2600/3375\nEpoch 2 | Batch 2700/3375\nEpoch 2 | Batch 2800/3375\nEpoch 2 | Batch 2900/3375\nEpoch 2 | Batch 3000/3375\nEpoch 2 | Batch 3100/3375\nEpoch 2 | Batch 3200/3375\nEpoch 2 | Batch 3300/3375\nEpoch 02/3 | Train loss: 0.1455 | Train acc: 95.24% | Val loss: 0.1618 | Val acc: 94.78% | F1: 0.9479 | Time: 334.0s | Best saved\nEpoch 3 | Batch 100/3375\nEpoch 3 | Batch 200/3375\nEpoch 3 | Batch 300/3375\nEpoch 3 | Batch 400/3375\nEpoch 3 | Batch 500/3375\nEpoch 3 | Batch 600/3375\nEpoch 3 | Batch 700/3375\nEpoch 3 | Batch 800/3375\nEpoch 3 | Batch 900/3375\nEpoch 3 | Batch 1000/3375\nEpoch 3 | Batch 1100/3375\nEpoch 3 | Batch 1200/3375\nEpoch 3 | Batch 1300/3375\nEpoch 3 | Batch 1400/3375\nEpoch 3 | Batch 1500/3375\nEpoch 3 | Batch 1600/3375\nEpoch 3 | Batch 1700/3375\nEpoch 3 | Batch 1800/3375\nEpoch 3 | Batch 1900/3375\nEpoch 3 | Batch 2000/3375\nEpoch 3 | Batch 2100/3375\nEpoch 3 | Batch 2200/3375\nEpoch 3 | Batch 2300/3375\nEpoch 3 | Batch 2400/3375\nEpoch 3 | Batch 2500/3375\nEpoch 3 | Batch 2600/3375\nEpoch 3 | Batch 2700/3375\nEpoch 3 | Batch 2800/3375\nEpoch 3 | Batch 2900/3375\nEpoch 3 | Batch 3000/3375\nEpoch 3 | Batch 3100/3375\nEpoch 3 | Batch 3200/3375\nEpoch 3 | Batch 3300/3375\nEpoch 03/3 | Train loss: 0.1011 | Train acc: 96.85% | Val loss: 0.1752 | Val acc: 94.79% | F1: 0.9479 | Time: 339.3s | Best saved\n\nBest epoch: 3\nBest validation accuracy: 94.79%\nBest checkpoint: <original-project-directory>/checkpoints/TRANS-003/best.pt\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 29,
+      "source_sha256": "6f06776d9e1b49aad6d7b1e45ebb3d24a16b1355817eff07c49e711f9253708c",
+      "outputs": [
+        {
+          "type": "text/plain",
+          "text": "Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]"
+        },
+        {
+          "type": "stream",
+          "text": "[transformers] \u001b[1mDistilBertForSequenceClassification LOAD REPORT\u001b[0m from: distilbert/distilbert-base-uncased\nKey                     | Status     | \n------------------------+------------+-\nvocab_transform.weight  | UNEXPECTED | \nvocab_layer_norm.bias   | UNEXPECTED | \nvocab_transform.bias    | UNEXPECTED | \nvocab_layer_norm.weight | UNEXPECTED | \nvocab_projector.bias    | UNEXPECTED | \nclassifier.bias         | MISSING    | \npre_classifier.bias     | MISSING    | \npre_classifier.weight   | MISSING    | \nclassifier.weight       | MISSING    | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"
+        },
+        {
+          "type": "stream",
+          "text": "Experiment: TRANS-002\nTraining articles: 108000\nTraining batches: 3375\nValidation articles: 12000\nFresh pretrained model loaded.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 30,
+      "source_sha256": "ee065b565500301d0c1418e93f8003f530a71d0e026815e69ff6c6939ff43513",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Experiment: TRANS-002\nCheckpoint epoch: 3\n\nValidation classification report:\n\n              precision    recall  f1-score   support\n\n       World     0.9620    0.9536    0.9578      2972\n      Sports     0.9887    0.9890    0.9889      3010\n    Business     0.9215    0.9224    0.9219      2990\n    Sci/Tech     0.9272    0.9339    0.9306      3028\n\n    accuracy                         0.9497     12000\n   macro avg     0.9498    0.9497    0.9498     12000\nweighted avg     0.9498    0.9497    0.9498     12000\n\n"
+        },
+        {
+          "type": "text/plain",
+          "text": "                 Predicted World  Predicted Sports  Predicted Business  \\\nActual World                2834                12                  78   \nActual Sports                 13              2977                  15   \nActual Business               49                14                2758   \nActual Sci/Tech               50                 8                 142   \n\n                 Predicted Sci/Tech  \nActual World                     48  \nActual Sports                     5  \nActual Business                 169  \nActual Sci/Tech                2828  "
+        },
+        {
+          "type": "stream",
+          "text": "\nValidation report, confusion matrix and predictions saved.\nOfficial test set remains untouched.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 31,
+      "source_sha256": "24f26f37a281c6ee4e1be336e3f954cc3660eb770d8b19531f28dd65b80f1dcd",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "======================================================================\nSource row: 113024\nActual: Sci/Tech\nPredicted: Business\nPrediction confidence: 0.904\nFull token length: 49\nTruncated: False\n\n Contractor Maximus Subpoenaed Maximus Inc., which manages federal programs for state and local governments, disclosed yesterday that federal prosecutors have subpoenaed records connected to Medicaid reimbursement claims it prepared for the District. \n\n======================================================================\nSource row: 3659\nActual: Business\nPredicted: Sci/Tech\nPrediction confidence: 0.840\nFull token length: 50\nTruncated: False\n\n Prepare for stormy weather with a 'disaster file' As we watched television coverage of Hurricane Charley last weekend, my wife and I reminisced about a time nearly two decades ago when we lived in Florida and got the word to evacuate. \n\n======================================================================\nSource row: 16506\nActual: Sci/Tech\nPredicted: Business\nPrediction confidence: 0.988\nFull token length: 33\nTruncated: False\n\n BT may face anti-competition fine BT may be fined if found to have broken competition rules, Ofcom says, but BT says it has been cleared. \n\n======================================================================\nSource row: 18056\nActual: Business\nPredicted: Sci/Tech\nPrediction confidence: 0.859\nFull token length: 77\nTruncated: False\n\n Modifying management behavior Would a half-day management training seminar have made a better boss of Ebenezer Scrooge? You and Bob Cratchit already know the answer; Ebenezer needed a more personal approach to turn him around. Dickens understood that. And now, just 161 years later, using personal coaches to modify behavior is all the rage in the enterprise. \n\n======================================================================\nSource row: 7518\nActual: Sci/Tech\nPredicted: Business\nPrediction confidence: 0.905\nFull token length: 41\nTruncated: False\n\n File-sharing software off legal hook In a judicial blow to the entertainment industry, a federal appeals court ruled that makers of two leading file-sharing programs are not legally liable for the songs, movies \n\n======================================================================\nSource row: 18673\nActual: Business\nPredicted: Sci/Tech\nPrediction confidence: 0.980\nFull token length: 47\nTruncated: False\n\n It Takes Time to Judge the True Impact of New Technology About this time last year, I wrote a column following up on some pieces I #39;d written earlier to see what if anything new had happened to those topics. \n\n======================================================================\nSource row: 30155\nActual: Sci/Tech\nPredicted: Business\nPrediction confidence: 0.949\nFull token length: 52\nTruncated: False\n\n Brief: Netopia to restate results Netopia Inc. today said it will restate two years of results and revise the results in its most recent fiscal quarter and announced that its auditor, KPMG LLP, has resigned. \n\n======================================================================\nSource row: 61025\nActual: Sci/Tech\nPredicted: Business\nPrediction confidence: 0.548\nFull token length: 33\nTruncated: False\n\n Sun posts narrower quarterly loss Sun Microsystems today posted a narrower quarterly loss as revenue rose year over year for the second consecutive quarter after three years of declines. \n\n======================================================================\nSource row: 88533\nActual: Sci/Tech\nPredicted: Business\nPrediction confidence: 0.903\nFull token length: 45\nTruncated: False\n\n Verizon Wireless Makes an Appeal to Rival's Subscribers Cingular Wireless is under attack from its biggest rival, Verizon Wireless, which is trying to recapture the top spot in the cellphone industry. \n\n======================================================================\nSource row: 14050\nActual: Sci/Tech\nPredicted: Business\nPrediction confidence: 0.974\nFull token length: 43\nTruncated: False\n\n Patchwork of FTAs won #39;t do - Doha Round crucial WORLD Trade Organisation (WTO) members have finally established a framework for negotiations to conclude the Doha Round. This is good news. \n\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 32,
+      "source_sha256": "40010d79727c90e01bd8352a1a39b1cc8c1109d5f181bfd0fa5719732b5fdc1d",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Training articles changed: 31854\nPercentage changed: 29.49%\n\n======================================================================\nBEFORE: Stocks End Up, But Near Year Lows (Reuters) Reuters - Stocks ended slightly higher on Friday\\but stayed near lows for the year as oil prices surged past #36;46\\a barrel, offsetting a positive outlook from computer maker\\Dell Inc. (DELL.O)\nAFTER:  Stocks End Up, But Near Year Lows (Reuters) Reuters - Stocks ended slightly higher on Friday\\but stayed near lows for the year as oil prices surged past $46\\a barrel, offsetting a positive outlook from computer maker\\Dell Inc. (DELL.O)\n\n======================================================================\nBEFORE: Money Funds Fell in Latest Week (AP) AP - Assets of the nation's retail money market mutual funds fell by #36;1.17 billion in the latest week to #36;849.98 trillion, the Investment Company Institute said Thursday.\nAFTER:  Money Funds Fell in Latest Week (AP) AP - Assets of the nation's retail money market mutual funds fell by $1.17 billion in the latest week to $849.98 trillion, the Investment Company Institute said Thursday.\n\n======================================================================\nBEFORE: Safety Net (Forbes.com) Forbes.com - After earning a PH.D. in Sociology, Danny Bazil Riley started to work as the general manager at a commercial real estate firm at an annual base salary of #36;70,000. Soon after, a financial planner stopped by his desk to drop off brochures about insurance benefits available through his employer. But, at 32, \"buying insurance was the furthest thing from my mind,\" says Riley.\nAFTER:  Safety Net (Forbes.com) Forbes.com - After earning a PH.D. in Sociology, Danny Bazil Riley started to work as the general manager at a commercial real estate firm at an annual base salary of $70,000. Soon after, a financial planner stopped by his desk to drop off brochures about insurance benefits available through his employer. But, at 32, \"buying insurance was the furthest thing from my mind,\" says Riley.\n\n======================================================================\nBEFORE: Hacker Cracks Apple's Streaming Technology (AP) AP - The Norwegian hacker famed for developing DVD encryption-cracking software has apparently struck again #151; this time breaking the locks on Apple Computer Inc.'s wireless music streaming technology.\nAFTER:  Hacker Cracks Apple's Streaming Technology (AP) AP - The Norwegian hacker famed for developing DVD encryption-cracking software has apparently struck again — this time breaking the locks on Apple Computer Inc.'s wireless music streaming technology.\n\n======================================================================\nBEFORE: Charley's Force Took Experts by Surprise (AP) AP - Hurricane Charley's 145-mph force took forecasters by surprise and showed just how shaky a science it still is to predict a storm's intensity #151; even with all the latest satellite and radar technology.\nAFTER:  Charley's Force Took Experts by Surprise (AP) AP - Hurricane Charley's 145-mph force took forecasters by surprise and showed just how shaky a science it still is to predict a storm's intensity — even with all the latest satellite and radar technology.\n\nOriginal text column remains unchanged.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 33,
+      "source_sha256": "cc4a2217e81314c15dabbc1e13afb36b2b9ac96dd7ea140264f1cd4b461bf08a",
+      "outputs": [
+        {
+          "type": "text/plain",
+          "text": "Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]"
+        },
+        {
+          "type": "stream",
+          "text": "[transformers] \u001b[1mDistilBertForSequenceClassification LOAD REPORT\u001b[0m from: distilbert/distilbert-base-uncased\nKey                     | Status     | \n------------------------+------------+-\nvocab_transform.weight  | UNEXPECTED | \nvocab_layer_norm.bias   | UNEXPECTED | \nvocab_transform.bias    | UNEXPECTED | \nvocab_layer_norm.weight | UNEXPECTED | \nvocab_projector.bias    | UNEXPECTED | \nclassifier.bias         | MISSING    | \npre_classifier.bias     | MISSING    | \npre_classifier.weight   | MISSING    | \nclassifier.weight       | MISSING    | \n\nNotes:\n- UNEXPECTED:\tcan be ignored when loading from different task/architecture; not ok if you expect identical arch.\n- MISSING:\tthose params were newly initialized because missing from the checkpoint. Consider training on your downstream task.\n"
+        },
+        {
+          "type": "stream",
+          "text": "Experiment: TRANS-003\nPreprocessing: html_entities_v1\nTraining articles: 108000\nValidation articles: 12000\nFresh pretrained model loaded.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 34,
+      "source_sha256": "370b4dea9fd72741903273fe16f1b85e619486dbb682b273494d60f07984aa37",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "{\n  \"selection_basis\": \"Best observed validation accuracy\",\n  \"rnn\": {\n    \"experiment_id\": \"RNN-004\",\n    \"checkpoint\": \"RNN-004/best.pt\",\n    \"epoch\": 4,\n    \"validation_accuracy_percent\": 92.15,\n    \"preprocessing\": \"Original text; lowercase RNN tokenizer\"\n  },\n  \"transformer\": {\n    \"experiment_id\": \"TRANS-002\",\n    \"checkpoint\": \"TRANS-002/best.pt\",\n    \"epoch\": 3,\n    \"validation_accuracy_percent\": 94.97,\n    \"preprocessing\": \"Original text; pretrained DistilBERT tokenizer\"\n  },\n  \"test_evaluation_started\": false\n}\n\nModel selection saved: <original-project-directory>/metadata/final_model_selection.json\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 35,
+      "source_sha256": "6e72a97e186905f8e62e13ac8fb469c006e21f3aab160a3698e31c2ac49145ce",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "{\n  \"test_articles\": 7600,\n  \"test_sha256\": \"de13a4c2c606958f7b9b7e3835cc5a829b1d54275bfc83ba0e0e9dad3e4a1c5b\",\n  \"rows_matching_training_text\": 10,\n  \"rows_matching_validation_text\": 0,\n  \"rows_matching_either\": 10,\n  \"duplicate_rows_within_test\": 0,\n  \"matching_rule\": \"Casefolded, whitespace-normalised text\",\n  \"primary_evaluation\": \"All official test examples\"\n}\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 36,
+      "source_sha256": "bdac9a6d6d8003aceac66321e17ce4ed4f1e32551374b190d688979b0d55acc8",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "\nRNN-004 — OFFICIAL TEST RESULTS\n              precision    recall  f1-score   support\n\n       World     0.9190    0.9132    0.9161      1900\n      Sports     0.9612    0.9647    0.9630      1900\n    Business     0.8971    0.8584    0.8774      1900\n    Sci/Tech     0.8747    0.9147    0.8943      1900\n\n    accuracy                         0.9128      7600\n   macro avg     0.9130    0.9128    0.9127      7600\nweighted avg     0.9130    0.9128    0.9127      7600\n\n"
+        },
+        {
+          "type": "text/plain",
+          "text": "                 Predicted World  Predicted Sports  Predicted Business  \\\nActual World                1735                38                  74   \nActual Sports                 30              1833                  23   \nActual Business               67                20                1631   \nActual Sci/Tech               56                16                  90   \n\n                 Predicted Sci/Tech  \nActual World                     53  \nActual Sports                    14  \nActual Business                 182  \nActual Sci/Tech                1738  "
+        },
+        {
+          "type": "stream",
+          "text": "\nTRANS-002 — OFFICIAL TEST RESULTS\n              precision    recall  f1-score   support\n\n       World     0.9590    0.9489    0.9540      1900\n      Sports     0.9884    0.9842    0.9863      1900\n    Business     0.9153    0.9100    0.9126      1900\n    Sci/Tech     0.9113    0.9300    0.9206      1900\n\n    accuracy                         0.9433      7600\n   macro avg     0.9435    0.9433    0.9434      7600\nweighted avg     0.9435    0.9433    0.9434      7600\n\n"
+        },
+        {
+          "type": "text/plain",
+          "text": "                 Predicted World  Predicted Sports  Predicted Business  \\\nActual World                1803                12                  50   \nActual Sports                 13              1870                  10   \nActual Business               37                 4                1729   \nActual Sci/Tech               27                 6                 100   \n\n                 Predicted Sci/Tech  \nActual World                     35  \nActual Sports                     7  \nActual Business                 130  \nActual Sci/Tech                1767  "
+        },
+        {
+          "type": "stream",
+          "text": "\nFinal test comparison — accuracy and F1 shown as fractions:\n"
+        },
+        {
+          "type": "text/plain",
+          "text": "  experiment_id  test_articles  test_accuracy  test_macro_f1  \\\n0       RNN-004           7600       0.912763       0.912657   \n1     TRANS-002           7600       0.943289       0.943362   \n\n   nonoverlapping_articles  nonoverlapping_accuracy  nonoverlapping_macro_f1  \n0                     7590                 0.912648                 0.912544  \n1                     7590                 0.943215                 0.943286  "
+        },
+        {
+          "type": "stream",
+          "text": "\nAll test results saved.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 37,
+      "source_sha256": "b4589cdc474bc47d0a1801cd1a35bccc68997e5d13e3d904b01c83d490c047e7",
+      "outputs": [
+        {
+          "type": "text/plain",
+          "text": "  experiment_id        architecture  training_articles  best_epoch  \\\n0       RNN-001                LSTM              10000           8   \n1       RNN-002                LSTM             108000           6   \n2       RNN-003  Bidirectional LSTM             108000           3   \n3       RNN-004  Bidirectional LSTM             108000           4   \n4     TRANS-001          DistilBERT              10000           3   \n5     TRANS-002          DistilBERT             108000           3   \n6     TRANS-003          DistilBERT             108000           3   \n\n   best_val_accuracy_percent  best_val_macro_f1  summed_epoch_minutes  \n0                    83.2583             0.8336                0.4543  \n1                    91.7333             0.9171                3.0986  \n2                    91.8500             0.9185                2.8834  \n3                    92.1500             0.9215                3.3721  \n4                    92.0167             0.9201                2.1957  \n5                    94.9750             0.9498               17.1017  \n6                    94.7917             0.9479               16.7408  "
+        },
+        {
+          "type": "stream",
+          "text": "\nExperiment summary saved: <original-project-directory>/results/experiment_summary.csv\nTiming sums the recorded training-plus-validation epoch times; it excludes setup, downloads and checkpoint saving.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 38,
+      "source_sha256": "978bb67e4e6c1343187d63db64f5b43256479a6dbae7b2be5acbab1dec68495c",
+      "outputs": [
+        {
+          "type": "text/plain",
+          "text": "<Figure size 1200x800 with 4 Axes>"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 39,
+      "source_sha256": "5a44071e085714d84d983a60cd19597558272bc73f869848b3474020d7ce050f",
+      "outputs": [
+        {
+          "type": "text/plain",
+          "text": "<Figure size 700x500 with 1 Axes>"
+        },
+        {
+          "type": "stream",
+          "text": "Summary and figures saved.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 41,
+      "source_sha256": "596451b8e9af2ed7b93bba542e429012b6a26b9ef6e40538edfed14d7922778a",
+      "outputs": [
+        {
+          "type": "text/plain",
+          "text": "                                              title  \\\n0  Countries agree on new international peace talks   \n1             Tennis player wins championship final   \n2      Retail company reports higher annual profits   \n3      Researchers develop a new computer processor   \n\n                                         description suggested_desk  \\\n0  Diplomats met to discuss a ceasefire and a tim...          World   \n1  The defending champion won in three sets after...          World   \n2  Sales increased and operating costs fell, help...       Business   \n3  The chip uses a new design intended to improve...       Sci/Tech   \n\n   model_score  \n0     0.998557  \n1     0.981140  \n2     0.993970  \n3     0.985975  "
+        },
+        {
+          "type": "stream",
+          "text": "Automation demonstration saved.\nModel scores are uncalibrated softmax scores, not guarantees of correctness.\n"
+        }
+      ]
+    },
+    {
+      "original_cell_index": 42,
+      "source_sha256": "9b4fac147dd1ddf299fcbf66c3489a20cfa3ffe2bb59e8f6d84f52ed0781d384",
+      "outputs": [
+        {
+          "type": "stream",
+          "text": "Model label mapping: {0: 'World', 1: 'Sports', 2: 'Business', 3: 'Sci/Tech'}\nExpected label mapping: {0: 'World', 1: 'Sports', 2: 'Business', 3: 'Sci/Tech'}\n\nOriginal input:\nTennis player wins championship final The defending champion won in three sets after a closely contested match.\n\nDecoded model input:\n[CLS] tennis player wins championship final the defending champion won in three sets after a closely contested match. [SEP]\n\nScores for every category:\nWorld     : 0.981140\nSports    : 0.012792\nBusiness  : 0.003379\nSci/Tech  : 0.002690\n\nDemonstration saved with intended and predicted routing.\n"
+        }
+      ]
+    }
+  ]
+}

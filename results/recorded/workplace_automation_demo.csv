@@ -1,0 +1,5 @@
+title,description,suggested_desk,model_score,intended_desk,matches_intended_desk
+Countries agree on new international peace talks,Diplomats met to discuss a ceasefire and a timetable for further negotiations.,World,0.998557,World,True
+Tennis player wins championship final,The defending champion won in three sets after a closely contested match.,World,0.98114,Sports,False
+Retail company reports higher annual profits,"Sales increased and operating costs fell, helping the company improve its financial results.",Business,0.99397,Business,True
+Researchers develop a new computer processor,The chip uses a new design intended to improve computing efficiency and reduce energy consumption.,Sci/Tech,0.985975,Sci/Tech,True

@@ -1,0 +1,10 @@
+{
+  "test_articles": 7600,
+  "test_sha256": "de13a4c2c606958f7b9b7e3835cc5a829b1d54275bfc83ba0e0e9dad3e4a1c5b",
+  "rows_matching_training_text": 10,
+  "rows_matching_validation_text": 0,
+  "rows_matching_either": 10,
+  "duplicate_rows_within_test": 0,
+  "matching_rule": "Casefolded, whitespace-normalised text",
+  "primary_evaluation": "All official test examples"
+}

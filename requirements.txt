@@ -1,0 +1,7 @@
+# Training dependencies. Install a PyTorch build suited to your CUDA runtime.
+# These are compatible ranges, not the original experiment's lockfile.
+-r requirements-review.txt
+scikit-learn>=1.5,<2
+torch>=2.4,<3
+transformers>=4.45,<6
+safetensors>=0.4,<1
