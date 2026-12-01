@@ -1,0 +1,20 @@
+# Download data from the linked source instead of committing it.
+data/*
+!data/README.md
+runs/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.zip
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+kaggle.json
+**/kaggle.json
+token*.txt
+.DS_Store
